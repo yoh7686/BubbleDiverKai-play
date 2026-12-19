@@ -5,6 +5,13 @@ body{overscroll-behavior:none}
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 @media(any-pointer:coarse),(max-width:800px){#fullscreen{left:50%;transform:translateX(-50%)}}#fullscreen,#unity-canvas{-webkit-tap-highlight-color:transparent;touch-action:none}
 #error{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#loading{background:repeating-linear-gradient(90deg,#9ccaca06 0 1px,transparent 1px 48px),repeating-linear-gradient(#9ccaca06 0 1px,transparent 1px 48px),radial-gradient(ellipse at 50% 45%,#164451,#071b25 52%,#010710);border:solid 5px #392718;box-shadow:inset 0 0 0 2px #bf8540,inset 0 0 0 8px #071421,inset 0 0 0 9px #946236}
+#loading:before{content:"";margin:0 auto;width:56px;height:56px;background:radial-gradient(circle,#c48c44 0 10%,#0d222b 11% 39%,#ffdd98 40% 44%,#19313b 45% 56%,transparent 57%),repeating-conic-gradient(#d4a35f 0 13deg,transparent 13deg 30deg);border-radius:50%;animation:turn 14s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+h1{color:#fce6ae;font-family:Georgia,serif;text-shadow:0 2px #b37234,0 5px #361f16,0 7px 17px #010817}
+progress{height:10px;border:1px solid #956339;padding:2px;background:#06131c}
+progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#edbb70 0 8px,#a66e38 8px 10px)}
+#fullscreen{color:#efc786;border-color:#bf864d}
 </style></head>
 <body><canvas id="unity-canvas" tabindex="-1"></canvas><button id="fullscreen" aria-label="Fullscreen">⛶</button><div id="loading"><h1>BUBBLE<br>DIVER</h1><small>LAST BREATH BELOW</small><progress max="1" value="0"></progress><p id="status">Loading…</p><p id="error"></p></div>
 <script>
@@ -16,8 +23,8 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='a'&&!document.getElementById('error').textContent)e.preventDefault();
 },true);
 const canvas=document.querySelector('#unity-canvas');let game;
-const build='Build';const config={dataUrl:build+'/WebGL.data.unityweb?v=426958c34f',frameworkUrl:build+'/WebGL.framework.js.unityweb?v=426958c34f',codeUrl:build+'/WebGL.wasm.unityweb?v=426958c34f',streamingAssetsUrl:'StreamingAssets',companyName:'Yohei Yanase',productName:'Bubble Diver',productVersion:'0.1.0',devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)};
-const loader=document.createElement('script');loader.src=build+'/WebGL.loader.js?v=426958c34f';loader.onload=()=>createUnityInstance(canvas,config,p=>document.querySelector('progress').value=p).then(instance=>{game=instance;document.querySelector('#loading').style.display='none';canvas.focus()}).catch(e=>{document.querySelector('#error').textContent='起動できませんでした。ページを再読み込みしてください。\n'+e});loader.onerror=()=>document.querySelector('#error').textContent='ゲームの読み込みに失敗しました。接続を確認して再読み込みしてください。';document.body.append(loader);
+const build='Build';const config={dataUrl:build+'/WebGL.data.unityweb?v=f166bd9bed',frameworkUrl:build+'/WebGL.framework.js.unityweb?v=f166bd9bed',codeUrl:build+'/WebGL.wasm.unityweb?v=f166bd9bed',streamingAssetsUrl:'StreamingAssets',companyName:'Yohei Yanase',productName:'Bubble Diver',productVersion:'0.1.0',devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)};
+const loader=document.createElement('script');loader.src=build+'/WebGL.loader.js?v=f166bd9bed';loader.onload=()=>createUnityInstance(canvas,config,p=>document.querySelector('progress').value=p).then(instance=>{game=instance;document.querySelector('#loading').style.display='none';canvas.focus()}).catch(e=>{document.querySelector('#error').textContent='起動できませんでした。ページを再読み込みしてください。\n'+e});loader.onerror=()=>document.querySelector('#error').textContent='ゲームの読み込みに失敗しました。接続を確認して再読み込みしてください。';document.body.append(loader);
 document.querySelector('#fullscreen').onclick=()=>{if(game)game.SetFullscreen(1)};
 canvas.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 </script></body></html>
