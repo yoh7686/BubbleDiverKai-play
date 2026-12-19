@@ -11,9 +11,21 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 h1{color:#fce6ae;font-family:Georgia,serif;text-shadow:0 2px #b37234,0 5px #361f16,0 7px 17px #010817}
 progress{height:10px;border:1px solid #956339;padding:2px;background:#06131c}
 progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#edbb70 0 8px,#a66e38 8px 10px)}
-#fullscreen{color:#efc786;border-color:#bf864d}
+#fullscreen{color:#efc786;border-color:#bf864d;display:grid;place-items:center;padding:0;width:32px;height:32px}
+#fullscreen::before{content:"";width:13px;height:13px;background:linear-gradient(currentColor,currentColor) left top,linear-gradient(currentColor,currentColor) left bottom,linear-gradient(currentColor,currentColor) right top,linear-gradient(currentColor,currentColor) right bottom,linear-gradient(currentColor,currentColor) top left,linear-gradient(currentColor,currentColor) bottom left,linear-gradient(currentColor,currentColor) top right,linear-gradient(currentColor,currentColor) bottom right;background-repeat:no-repeat;background-size:5px 2px,5px 2px,5px 2px,5px 2px,2px 5px,2px 5px,2px 5px,2px 5px}
+/* Reserve the middle of the lower edge for Unity's menu in landscape. */
+@media (orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (max-width:800px){
+ #fullscreen{left:max(3px,env(safe-area-inset-left));transform:none;top:24%;bottom:auto}
+}
+@media (min-aspect-ratio:2/1){
+ #fullscreen{left:max(6px,env(safe-area-inset-left));transform:none;bottom:max(8px,env(safe-area-inset-bottom));top:auto}
+}
+@media (orientation:portrait) and (min-aspect-ratio:11/20){
+ #fullscreen{height:min(4vh,32px);bottom:1px}
+}
+:fullscreen #fullscreen,#fullscreen[hidden]{display:none}
 </style></head>
-<body><canvas id="unity-canvas" tabindex="-1"></canvas><button id="fullscreen" aria-label="Fullscreen">⛶</button><div id="loading"><h1>BUBBLE<br>DIVER</h1><small>LAST BREATH BELOW</small><progress max="1" value="0"></progress><p id="status">Loading…</p><p id="error"></p></div>
+<body><canvas id="unity-canvas" tabindex="-1"></canvas><button id="fullscreen" aria-label="全画面表示" title="Fullscreen"></button><div id="loading"><h1>BUBBLE<br>DIVER</h1><small>LAST BREATH BELOW</small><progress max="1" value="0"></progress><p id="status">Loading…</p><p id="error"></p></div>
 <script>
 // Cancel browser selection without swallowing Unity keyboard, pointer or touch input.
 for(const event of ['selectstart','dragstart']){
@@ -25,6 +37,9 @@ document.addEventListener('keydown',e=>{
 const canvas=document.querySelector('#unity-canvas');let game;
 const build='Build';const config={dataUrl:build+'/WebGL.data.unityweb?v=8d3cd4c60a',frameworkUrl:build+'/WebGL.framework.js.unityweb?v=8d3cd4c60a',codeUrl:build+'/WebGL.wasm.unityweb?v=8d3cd4c60a',streamingAssetsUrl:'StreamingAssets',companyName:'Yohei Yanase',productName:'Bubble Diver',productVersion:'0.1.0',devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)};
 const loader=document.createElement('script');loader.src=build+'/WebGL.loader.js?v=8d3cd4c60a';loader.onload=()=>createUnityInstance(canvas,config,p=>document.querySelector('progress').value=p).then(instance=>{game=instance;document.querySelector('#loading').style.display='none';canvas.focus()}).catch(e=>{document.querySelector('#error').textContent='起動できませんでした。ページを再読み込みしてください。\n'+e});loader.onerror=()=>document.querySelector('#error').textContent='ゲームの読み込みに失敗しました。接続を確認して再読み込みしてください。';document.body.append(loader);
-document.querySelector('#fullscreen').onclick=()=>{if(game)game.SetFullscreen(1)};
+const fullscreen=document.querySelector('#fullscreen');
+fullscreen.hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+fullscreen.onclick=()=>{if(game){canvas.focus();game.SetFullscreen(1)}};
+document.addEventListener('fullscreenchange',()=>canvas.focus());
 canvas.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 </script></body></html>
